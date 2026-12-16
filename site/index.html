@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbital Wars — Тихая орбита</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="mission.js"></script>
+<script defer src="campaign.js"></script>
+<script defer src="view.js"></script>
+<script defer src="models.js"></script>
+<script defer src="flight.js"></script>
+<script defer src="bridge.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="brand" viewBox="0 0 56 48">
+<circle cx="28" cy="24" r="16" stroke-width="4"/><path d="M12 30Q-12 53 31 29T44 17" stroke-width="3"/><circle cx="28" cy="24" r="5" fill="currentColor"/>
+</symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 8Q20 12 16 16M19 5Q26 12 19 19"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 9L22 15M22 9L16 15"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10A8.2 8.2 0 1 1 6 18M4 4V10H10"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 10V9A3 3 0 1 1 14 11L12 13V14M12 16V18"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5V19M16 5V19"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5L18 12L6 19Z"/></symbol>
+</defs>
+</svg>
+<header>
+<div class="identity"><svg><use href="#brand"/></svg>ORBITAL <b>WARS</b></div>
+<span class="ship">БОРТ &nbsp; / &nbsp; ИНЕЙ</span>
+<div class="tools">
+<button id="audio" aria-label="Включить звук" title="Включить звук"><svg><use href="#muted"/></svg></button>
+<button id="help" aria-label="Справка" title="Справка"><svg><use href="#info"/></svg></button>
+<button id="restart" aria-label="Меню кампании и перезапуск" title="Меню кампании и перезапуск"><svg><use href="#reset"/></svg></button>
+</div>
+</header>
+<main>
+<section class="systems">
+<div class="row"><h2><i></i> Системы</h2><span id="carrier"></span></div>
+<div class="row"><span>Боекомплект</span><b id="stock"></b></div>
+<div id="craft" aria-label="Перехватчики"></div>
+<div id="evacuation" hidden>
+<div class="row"><b>Ковчег</b><output id="arkStatus"></output></div>
+<progress id="arkProgress" max="51" value="0" aria-label="Выход в безопасную зону"></progress>
+<small id="arkDistance"></small>
+<div id="arkDefense"></div>
+</div>
+</section>
+<section class="log">
+<div class="row"><h2>Журнал</h2><button id="history">Вся лента</button></div>
+<div id="entries" aria-live="polite"></div>
+</section>
+<section class="chart">
+<canvas id="stars"></canvas>
+<div class="brief"><div class="eyebrow"><i></i><span id="scenarioLabel"></span></div>
+<h1 id="objective"></h1>
+<p>До <strong id="deadline">12:00:00</strong> по бортовому времени</p>
+<div id="goalTimers"></div>
+<div id="threat" role="status" hidden></div></div>
+<div class="scene" id="scene" tabindex="0" aria-label="Орбиты. Вращение стрелками, масштаб кнопками плюс и минус">
+<canvas id="earth" width="160" height="160" aria-label="Земля"></canvas>
+<div id="world">
+<svg class="paths" viewBox="-400 -400 800 800">
+<g stroke="#86a4b9" opacity=".27" fill="none">
+<circle r="203" stroke-dasharray="2 7"/><circle r="229" stroke-dasharray="1 9"/>
+<path d="M0 -244V-195 M0 244V195 M-243 0H-196 M243 0H196"/>
+</g>
+<g id="traces" fill="none" stroke-width="1.5">
+<path id="ourPath" stroke="#74dbd1"/>
+<g id="hypotheses"></g>
+</g>
+</svg>
+<div class="moon"><canvas id="globe" width="560" height="560"></canvas></div>
+<div id="ours" class="marker"><span>ИНЕЙ</span></div>
+<div id="contacts"></div>
+<div id="sweep" hidden></div>
+</div>
+</div>
+<canvas id="objects" aria-hidden="true"></canvas>
+<canvas id="cinema" hidden aria-hidden="true"></canvas>
+<div class="mapfoot">
+<div><span id="mapKey"></span><div class="hint">Перетащите для вращения</div></div>
+<div class="camera"><button id="out" aria-label="Отдалить">−</button><button id="tilt" title="Сбросить вид">100%</button><button id="in" aria-label="Приблизить">+</button></div>
+</div>
+</section>
+
+<section class="time">
+<div class="row"><h2>Бортовое время</h2><span id="running"></span></div>
+<div id="clock">11:30:00</div>
+<div class="row countdown"><span id="dueLabel">До срока</span><span id="remaining">00:30:00</span></div>
+<div class="row timeCost">
+<span id="cost">Ожидание приказа</span>
+<button id="toggle" aria-label="Пауза" title="Пауза"><svg><use href="#pause"/></svg></button>
+</div>
+</section>
+<aside>
+<section class="sensors">
+<div class="row"><h2>Приказы</h2><span id="status"></span></div>
+<div id="sector" hidden>Сектор за Луной. Данных пока нет.</div>
+<div id="jobs"></div>
+<button id="escort" hidden>Сопровождать до выхода</button>
+</section>
+<section class="selection">
+<div class="row"><h2>Пересечения</h2><span id="count"></span></div>
+<div id="goalCards"></div>
+<div id="options"></div>
+<div id="sectorInfo" hidden></div>
+</section>
+<section id="budgetPanel">
+<div class="row"><h2>Удар</h2><span class="model">РУ-21 «Клён»</span></div>
+
+<div id="estimate" aria-live="polite"></div>
+<button id="launch" class="primary">Пуск</button>
+</section>
+<section class="reports"><h2>Последний доклад</h2><div id="report" aria-live="polite"></div></section>
+</aside>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div id="contents"></div><form method="dialog"><button id="close">Вернуться</button></form></dialog>
+</body></html>

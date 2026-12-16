@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
+<title>Две программы на 120 секунд</title>
+<defs>
+<radialGradient id="moon" cx="25%" cy="20%" r="80%">
+<stop stop-color="#577796"/>
+<stop offset="1" stop-color="#17283c"/>
+</radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+<path d="M40 0H0V40" fill="none" stroke="#1b2b40"/>
+</pattern>
+</defs>
+<rect width="1000" height="480" fill="#0b1524"/>
+<rect width="1000" height="480" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif">
+<text x="36" y="47" text-anchor="start" fill="#55e4d8" font-size="18">OW   /   02</text>
+<text x="960" y="48" text-anchor="end" fill="#e7f2ff" font-size="25">Две программы на 120 секунд</text>
+<path d="M36 72H964 M36 365H964" fill="none" stroke="#334961" stroke-width="2" stroke-dasharray="none"/>
+<path d="M210 134V344" fill="none" stroke="#354860" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="210" y="116" text-anchor="middle" fill="#a2b7ce" font-size="17">00:00</text>
+<path d="M330 134V344" fill="none" stroke="#354860" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="330" y="116" text-anchor="middle" fill="#a2b7ce" font-size="17">00:20</text>
+<path d="M450 134V344" fill="none" stroke="#354860" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="450" y="116" text-anchor="middle" fill="#a2b7ce" font-size="17">00:40</text>
+<path d="M570 134V344" fill="none" stroke="#354860" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="570" y="116" text-anchor="middle" fill="#a2b7ce" font-size="17">01:00</text>
+<path d="M690 134V344" fill="none" stroke="#354860" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="690" y="116" text-anchor="middle" fill="#a2b7ce" font-size="17">01:20</text>
+<path d="M810 134V344" fill="none" stroke="#354860" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="810" y="116" text-anchor="middle" fill="#a2b7ce" font-size="17">01:40</text>
+<path d="M930 134V344" fill="none" stroke="#354860" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="930" y="116" text-anchor="middle" fill="#a2b7ce" font-size="17">02:00</text>
+<text x="38" y="195" text-anchor="start" fill="#55e4d8" font-size="22">Синий</text>
+<path d="M210 188H930" fill="none" stroke="#55e4d8" stroke-width="2" stroke-dasharray="none"/>
+<text x="38" y="311" text-anchor="start" fill="#ff897e" font-size="22">Красный</text>
+<path d="M210 304H930" fill="none" stroke="#ff897e" stroke-width="2" stroke-dasharray="none"/>
+<circle cx="330" cy="188" r="7" fill="#55e4d8"/>
+<text x="330" y="169" text-anchor="middle" fill="#55e4d8" font-size="19">Радар</text>
+<circle cx="570" cy="188" r="7" fill="#55e4d8"/>
+<text x="570" y="169" text-anchor="middle" fill="#55e4d8" font-size="19">Перехват</text>
+<rect x="810" y="182" width="120" height="12" rx="6" fill="#55e4d8"/>
+<text x="870" y="169" text-anchor="middle" fill="#55e4d8" font-size="19">Передача</text>
+<circle cx="522" cy="304" r="7" fill="#ff897e"/>
+<text x="522" y="337" text-anchor="middle" fill="#ff897e" font-size="19">00:52   Манёвр</text>
+<path d="M522 295V248H570V198" fill="none" stroke="#ffcb71" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="590" y="254" text-anchor="start" fill="#ffcb71" font-size="20">8 с до пуска</text>
+<text x="38" y="428" text-anchor="start" fill="#a2b7ce" font-size="20">ХОД  04</text>
+<text x="210" y="428" text-anchor="start" fill="#e7f2ff" font-size="22">Промах по старой орбите</text>
+<text x="584" y="428" text-anchor="start" fill="#55e4d8" font-size="22">Архив принят</text>
+<text x="930" y="430" text-anchor="end" fill="#e7f2ff" font-size="33">3 : 1</text>
+</g>
+</svg>

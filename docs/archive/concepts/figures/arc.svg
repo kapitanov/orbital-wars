@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
+<title>Две версии одного контакта</title>
+<defs>
+<radialGradient id="moon" cx="25%" cy="20%" r="80%">
+<stop stop-color="#577796"/>
+<stop offset="1" stop-color="#17283c"/>
+</radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+<path d="M40 0H0V40" fill="none" stroke="#1b2b40"/>
+</pattern>
+</defs>
+<rect width="1000" height="480" fill="#0b1524"/>
+<rect width="1000" height="480" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif">
+<text x="36" y="47" text-anchor="start" fill="#55e4d8" font-size="18">OW   /   01</text>
+<text x="960" y="48" text-anchor="end" fill="#e7f2ff" font-size="25">Две версии одного контакта</text>
+<path d="M36 72H964 M36 365H964" fill="none" stroke="#334961" stroke-width="2" stroke-dasharray="none"/>
+<path d="M100 217L430 139 M100 217L430 295" fill="none" stroke="#a2b7ce" stroke-width="1.5" stroke-dasharray="4 6"/>
+<circle cx="100" cy="217" r="10" fill="#55e4d8"/>
+<text x="45" y="253" text-anchor="start" fill="#55e4d8" font-size="20">Станция</text>
+<path d="M300 180Q360 160 420 166" fill="none" stroke="#e7f2ff" stroke-width="4" stroke-dasharray="none"/>
+<circle cx="420" cy="166" r="7" fill="#e7f2ff"/>
+<text x="264" y="137" text-anchor="start" fill="#e7f2ff" font-size="20">След C-7</text>
+<path d="M420 166Q570 38 827 137" fill="none" stroke="#ffcb71" stroke-width="3" stroke-dasharray="10 7"/>
+<path d="M420 166Q530 371 827 290" fill="none" stroke="#55e4d8" stroke-width="3" stroke-dasharray="10 7"/>
+<circle cx="580" cy="216" r="102" fill="url(#moon)"/>
+<text x="580" y="224" text-anchor="middle" fill="#e7f2ff" font-size="22">Луна</text>
+<circle cx="827" cy="137" r="7" fill="#ffcb71"/>
+<text x="846" y="143" text-anchor="start" fill="#ffcb71" font-size="20">A   04:00</text>
+<circle cx="827" cy="290" r="7" fill="#55e4d8"/>
+<text x="846" y="296" text-anchor="start" fill="#55e4d8" font-size="20">B   07:00</text>
+<text x="38" y="417" text-anchor="start" fill="#a2b7ce" font-size="20">Проверки</text>
+<rect x="210" y="405" width="720" height="12" rx="6" fill="#334961"/>
+<rect x="570" y="405" width="45" height="12" rx="6" fill="#ffcb71"/>
+<rect x="840" y="405" width="45" height="12" rx="6" fill="#55e4d8"/>
+<text x="210" y="448" text-anchor="middle" fill="#a2b7ce" font-size="18">00:00</text>
+<text x="570" y="448" text-anchor="middle" fill="#ffcb71" font-size="18">04:00</text>
+<text x="840" y="448" text-anchor="middle" fill="#55e4d8" font-size="18">07:00</text>
+</g>
+</svg>

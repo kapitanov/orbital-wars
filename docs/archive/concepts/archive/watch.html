@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вахта · Последний рейс</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--aqua:#82dece;--gold:#efb460;--paper:#e0d6bc}
+body{margin:0;background:#10171a;color:#eee9d9;font:16px/1.45 Arial,sans-serif}
+main{width:min(1240px,96%);margin:4vh auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font-size:clamp(23px,3vw,36px);letter-spacing:-.03em}
+h2{font-size:18px}
+small{font-size:14px;color:#c3cecd}
+header{margin-bottom:20px}
+.deck{display:grid;grid-template-columns:24% 52% 24%;border:5px solid #485156;border-radius:11px;background:#36454b}
+section{min-width:0;padding:clamp(12px,1.6vw,24px);background:linear-gradient(115deg,#414f54,#273338);border:2px solid #111b20;box-shadow:inset 0 2px #6a797b}
+section,.stack{display:flex;flex-direction:column;gap:16px}
+.stack{margin-top:auto}
+button{color:#fff7e8;font:bold 16px Arial;min-height:44px;background:linear-gradient(#536169,#35434b);border:1px solid #131f23;box-shadow:inset 0 1px #ffffff42,0 3px #11191c;border-radius:5px;padding:10px 14px;cursor:pointer}
+button:hover:enabled{filter:brightness(1.16)}
+button:active:enabled{transform:translateY(2px);box-shadow:none}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid white;outline-offset:3px}
+.brass{background:linear-gradient(#ffda90,#d19748);color:#281b0e}
+.tape{color:#252b29;background:repeating-linear-gradient(#0000 0 25px,#72674730 25px 26px),var(--paper);font:15px/26px monospace;padding:13px;box-shadow:0 -6px 0 #111b20, inset 0 8px 10px #0003}
+.tape p+p{margin-top:26px}
+.glass,.meter{background:radial-gradient(ellipse at 50% 40%,#132e32,#071317);box-shadow:0 1px #637276,inset 0 2px 8px #0009;border:2px solid #11191c;border-radius:8px;color:var(--aqua);padding:12px}
+.meter{font:bold clamp(18px,2vw,26px) monospace;overflow-wrap:anywhere}
+.amber,#pending{color:var(--gold)}
+.glass svg{display:block;width:100%}
+.glass .row{font:15px monospace}
+#future{font-size:25px}
+input{width:100%;margin:0;accent-color:var(--gold);cursor:ew-resize}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+footer{padding-top:18px}
+#message{max-width:76ch;color:var(--paper)}
+@media(max-width:940px){
+.deck{grid-template-columns:1fr 1fr}
+.scope{grid-area:1/1/2/3}
+.glass svg{max-height:35vh}
+main{margin:12px auto}
+}
+@media(max-width:550px){
+.deck{display:flex;flex-direction:column}
+.scope{order:-2}.order{order:-1}
+header{position:sticky;top:0;background:#10171a;z-index:2;padding:6px 0}
+header small{display:none}
+.meter{font-size:19px;padding:8px}
+button{font-size:14px;padding:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><small>Orbital Wars / Вахта 03</small><h1>Последний рейс</h1></div>
+<div class="row"><small>Корабль</small><span class="meter" id="clock"></span>
+<span class="meter amber" id="left"></span></div>
+</header>
+<div class="deck">
+<section>
+<h2>Самописец</h2>
+<div class="tape">
+<p>02:48 · C-7<br>Снимок принят</p>
+<p>03:02 · Борт II<br>Идёт по графику</p>
+<p>03:12 · C-7<br>Новая сводка</p>
+</div>
+<strong id="pending"></strong>
+<div class="stack">
+<small>Время снимка</small>
+<div class="meter" id="snapshot"></div>
+<p id="age"></p>
+</div>
+</section>
+<section class="scope">
+<div class="glass">
+<div class="row"><span id="mode"></span><strong id="future" class="amber"></strong></div>
+<svg viewBox="0 0 560 326" role="img" aria-label="Прогноз контакта C-7 и двух капсул у луны">
+<defs>
+<pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+<path d="M28 0H0V28" stroke="#264446" fill="none"/></pattern>
+<radialGradient id="moon" cx=".23" cy=".2" r=".8">
+<stop stop-color="#c1d0bc"/><stop offset=".6" stop-color="#526a65"/><stop offset="1" stop-color="#172c2e"/>
+</radialGradient>
+</defs>
+<rect width="560" height="326" fill="url(#grid)"/>
+<g fill="none" stroke="#497070" stroke-dasharray="3 6">
+<circle cx="280" cy="163" r="151"/><circle cx="280" cy="163" r="113"/>
+<path d="M280 0V326M0 163H560"/>
+</g>
+<circle cx="280" cy="163" r="77" fill="url(#moon)"/>
+<g fill="#203634" opacity=".23">
+<circle cx="248" cy="124" r="18"/><circle cx="276" cy="144" r="7"/><circle cx="230" cy="168" r="10"/>
+</g>
+<ellipse cx="280" cy="163" rx="226" ry="104" fill="none" stroke="#82dece" stroke-width="2"/>
+<g fill="#82dece" font-family="monospace" font-size="18">
+<g id="first"><rect x="-6" y="-6" width="12" height="12"/><text y="25" x="-14">I</text></g>
+<g id="second"><rect x="-6" y="-6" width="12" height="12"/><text y="-15" x="6">II</text></g>
+</g>
+<g fill="none" stroke-width="2">
+<g id="old" stroke="#a9b5b2" stroke-dasharray="6 6">
+<ellipse cx="280" cy="163" rx="199" ry="82" transform="rotate(32 280 163)"/>
+<circle id="previous" r="8"/>
+</g>
+<ellipse id="orbit" cx="280" cy="163" rx="199" ry="82" stroke="#efb460"/>
+<path id="contact" d="M0 -9L9 0 0 9 -9 0Z" stroke="#efb460" fill="#192926"/>
+</g>
+<text id="tag" font-family="monospace" font-size="18" fill="#efb460">C-7</text>
+</svg>
+<div class="row"><span>■ Капсулы</span><span class="amber">◇ C-7</span><span id="legend"></span></div>
+</div>
+<label for="wheel" class="row">Маховик времени <small id="delta"></small></label>
+<input id="wheel" type="range" min="0" max="1200" value="660" aria-label="Секунды вперёд">
+<div class="controls"><button id="now" class="brass">Сейчас</button><button id="mark">К метке 14:12</button></div>
+</section>
+<section class="order">
+<h2>Манёвр охранения</h2>
+<div class="meter amber" id="receipt">Черновик</div>
+<p>Сместиться к первой капсуле до разрыва связи.</p>
+<small>Срок принятия 03:30</small>
+<div class="glass">Крупные манёвры<br><strong id="fuel">1 → 0</strong></div>
+<div class="stack">
+<button id="accept">Принять план</button>
+<button id="cancel">Снять черновик</button>
+</div>
+</section>
+</div>
+<footer>
+<p id="message" role="status">Запомните положение C-7 и нажмите «Сейчас». Первое действие запустит отсчёт.</p>
+<button id="reset">Повторить эпизод</button>
+</footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const start = 192;
+const deadline = 210;
+const bookmark = 852;
+const initialSnapshot = 168;
+let ship, view, snapshot, startedAt, readyAt, finished, timer;
+
+function format(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    return String(minutes).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+}
+
+function reset() {
+    clearInterval(timer);
+    ship = start;
+    view = bookmark;
+    snapshot = initialSnapshot;
+    startedAt = null;
+    readyAt = null;
+    finished = false;
+    byId('receipt').textContent = 'Черновик';
+    byId('fuel').textContent = '1 → 0';
+    byId('message').textContent = 'Запомните положение C-7 и нажмите «Сейчас». Первое действие запустит отсчёт.';
+    render();
+}
+
+// Условная проекция для иллюстрации двух версий одной записи.
+function drawTable(updated) {
+    const phase = (view - bookmark) * Math.PI / 2400;
+    function capsule(id, angle) {
+        const x = 280 + 226 * Math.cos(angle);
+        const y = 163 + 104 * Math.sin(angle);
+        byId(id).setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+    }
+    capsule('first', phase + 2.45);
+    capsule('second', phase - 0.53);
+    const x = 280 + 199 * Math.cos(phase);
+    const y = 163 + 82 * Math.sin(phase);
+    const rotation = updated ? -23 : 32;
+    const turn = 'rotate(' + rotation + ' 280 163)';
+    byId('orbit').setAttribute('transform', turn);
+    byId('contact').setAttribute('transform', turn + ' translate(' + x + ' ' + y + ')');
+    byId('previous').setAttribute('transform', 'rotate(32 280 163) translate(' + x + ' ' + y + ')');
+    byId('old').style.display = updated ? '' : 'none';
+    const angle = rotation * Math.PI / 180;
+    const labelX = 280 + (x - 280) * Math.cos(angle) - (y - 163) * Math.sin(angle);
+    const labelY = 163 + (x - 280) * Math.sin(angle) + (y - 163) * Math.cos(angle);
+    byId('tag').setAttribute('x', labelX - 40);
+    byId('tag').setAttribute('y', labelY + 25);
+}
+
+function render() {
+    const updated = snapshot !== initialSnapshot;
+    byId('clock').textContent = format(ship);
+    byId('left').textContent = 'Срок −' + format(deadline - ship);
+    byId('future').textContent = format(view);
+    byId('snapshot').textContent = format(snapshot);
+    byId('age').textContent = 'Возраст данных ' + format(ship - snapshot);
+    byId('pending').textContent = updated ? 'Лента учтена' : '2 записи в буфере';
+    byId('legend').textContent = updated ? '┄ Снимок 02:48' : '';
+    byId('wheel').value = view - ship;
+    byId('delta').textContent = '+' + format(view - ship);
+    byId('mode').textContent = view === ship ? 'Сейчас' : 'Прогноз';
+    if (readyAt !== null && !finished) {
+        byId('mode').textContent = 'Перестройка ' + (readyAt - ship) + ' с';
+    }
+    for (const id of ['wheel','mark','now']) {
+        byId(id).disabled = finished || readyAt !== null;
+    }
+    byId('accept').disabled = finished;
+    byId('cancel').disabled = finished;
+    drawTable(updated);
+}
+
+function finish(title, details, fuel) {
+    finished = true;
+    clearInterval(timer);
+    byId('receipt').textContent = title;
+    byId('message').textContent = details + ' Снимок ' + format(snapshot) + '.';
+    byId('fuel').textContent = fuel;
+    render();
+}
+
+function tick() {
+    const previousShip = ship;
+    ship = Math.min(deadline, start + Math.floor((performance.now() - startedAt) / 1000));
+    if (readyAt !== null && ship >= readyAt) {
+        snapshot = readyAt;
+        readyAt = null;
+        view = ship;
+        byId('message').textContent = 'Вернитесь к метке 14:12 и сравните новый ромб с прежним контуром.';
+    }
+    if (view <= ship || view === previousShip) {
+        view = ship;
+    }
+    if (ship >= deadline) {
+        finish('Срок истёк', 'Возможность изменить маршрут упущена. Топливо сохранено.', '1 в запасе');
+    } else {
+        render();
+    }
+}
+
+function act(action) {
+    if (finished) { return; }
+    if (startedAt === null) {
+        startedAt = performance.now();
+        timer = setInterval(tick, 200);
+    }
+    tick();
+    if (finished) { return; }
+    action();
+    render();
+}
+
+byId('now').onclick = () => act(() => {
+    if (snapshot === initialSnapshot) {
+        readyAt = ship + 4;
+        byId('message').textContent = 'Кольца перестраиваются. Пульт по-прежнему принимает решения по старому снимку.';
+    } else {
+        view = ship;
+    }
+});
+byId('mark').onclick = () => act(() => {
+    view = bookmark;
+    if (snapshot !== initialSnapshot) {
+        byId('message').textContent = 'Теперь C-7 рядом со второй капсулой. Потратить запас на первую или сохранить его?';
+    }
+});
+byId('wheel').oninput = event => {
+    const offset = Number(event.target.value);
+    act(() => {
+        view = ship + offset;
+        if (offset === 0 && snapshot === initialSnapshot) {
+            readyAt = ship + 4;
+        }
+        byId('message').textContent = 'Маховик меняет только прогноз. Корабельные часы продолжают идти.';
+    });
+};
+byId('accept').onclick = () => act(() => finish('Принят', 'Манёвр ради первой капсулы принят. Свободного резерва для второй нет.', 'Резерв 1'));
+byId('cancel').onclick = () => act(() => finish('Снят', 'Первый проход остаётся без смены курса. Запас доступен для второй капсулы.', '1 в запасе'));
+byId('reset').onclick = reset;
+reset();
+</script>
+</body>
+</html>

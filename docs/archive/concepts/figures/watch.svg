@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520">
+<title>Вахта. Рубка в режиме прогноза</title>
+<defs>
+<radialGradient id="moon" cx=".28" cy=".2" r=".8">
+<stop stop-color="#7795a9"/><stop offset="1" stop-color="#1b3044"/>
+</radialGradient>
+<pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+<path d="M20 0H0V20" fill="none" stroke="#264257"/>
+</pattern>
+</defs>
+<rect width="1000" height="520" fill="#0b1524"/>
+<g font-family="Arial, sans-serif" font-size="18" fill="#e7f2ff" text-anchor="middle">
+<text x="84" y="44" fill="#55e4d8">OW  /  04</text>
+<text x="846" y="45" font-size="24">Вахта   /   Рубка</text>
+<g fill="#13243a" stroke="#455971" stroke-width="2">
+<path d="M24 142L276 87V484H24Z"/>
+<rect x="287" y="76" width="426" height="408" rx="14"/>
+<path d="M724 87L976 142V484H724Z"/>
+</g>
+<text x="150" y="163">САМОПИСЕЦ</text>
+<rect x="51" y="183" width="198" height="155" fill="url(#grid)"/>
+<path d="M51 235H94L102 208L109 251L117 235H249M51 299H156L164 270L172 317L182 299H249"
+stroke="#e7f2ff" stroke-width="2" fill="none"/>
+<path d="M48 342H252" stroke="#7390a8" stroke-width="10" stroke-linecap="round"/>
+<text x="150" y="391" fill="#ffcb71">+ 2 записи</text>
+<text x="150" y="449">Снимок  02:48</text>
+<text x="399" y="111" fill="#55e4d8">КОРАБЛЬ</text>
+<text x="601" y="111" fill="#ffcb71">ПРОГНОЗ</text>
+<g font-size="40" font-family="monospace">
+<text x="399" y="154" fill="#55e4d8">03:12</text>
+<text x="601" y="154" fill="#ffcb71">14:12</text>
+</g>
+<rect x="307" y="173" width="386" height="198" rx="9" fill="#091624"/>
+<rect x="307" y="173" width="386" height="198" fill="url(#grid)"/>
+<circle cx="500" cy="272" r="63" fill="url(#moon)"/>
+<g fill="none" stroke-width="2">
+<ellipse cx="500" cy="272" rx="168" ry="49" transform="rotate(-21 500 272)" stroke="#55e4d8"/>
+<ellipse cx="500" cy="272" rx="148" ry="66" transform="rotate(26 500 272)" stroke="#ffcb71" stroke-dasharray="7 5"/>
+</g>
+<circle cx="657" cy="212" r="7" fill="#55e4d8"/>
+<path d="M633 328l9 9-9 9-9-9Z" fill="#ffcb71"/>
+<circle cx="396" cy="427" r="40" stroke="#839db4" stroke-width="8" fill="#0b1524"/>
+<path d="M396 388V427L362 446M396 427L430 446" stroke="#839db4" stroke-width="7" fill="none"/>
+<rect x="499" y="408" width="177" height="38" rx="8" fill="#ffcb71"/>
+<text x="588" y="434" fill="#0b1524">СЕЙЧАС</text>
+<text x="850" y="163">МАНЁВР</text>
+<text x="850" y="215" fill="#a2b7ce">Топливо</text>
+<text x="850" y="259" font-size="33">1 → 0</text>
+<text x="850" y="308" fill="#ffcb71">Осталось 00:18</text>
+<rect x="838" y="332" width="24" height="92" rx="12" fill="#07121e"/>
+<rect x="797" y="388" width="106" height="30" rx="6" fill="#91a9bf"/>
+<text x="850" y="459">Черновик</text>
+</g></svg>

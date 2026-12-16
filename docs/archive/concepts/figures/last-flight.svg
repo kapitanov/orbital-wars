@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
+<title>Третий виток   /   Цена рейса</title>
+<defs>
+<radialGradient id="moon" cx="25%" cy="20%" r="80%">
+<stop stop-color="#577796"/>
+<stop offset="1" stop-color="#17283c"/>
+</radialGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+<path d="M40 0H0V40" fill="none" stroke="#1b2b40"/>
+</pattern>
+</defs>
+<rect width="1000" height="480" fill="#0b1524"/>
+<rect width="1000" height="480" fill="url(#grid)"/>
+<g font-family="Arial, sans-serif">
+<text x="36" y="47" text-anchor="start" fill="#55e4d8" font-size="18">OW   /   03</text>
+<text x="960" y="48" text-anchor="end" fill="#e7f2ff" font-size="25">Третий виток   /   Цена рейса</text>
+<path d="M36 72H964 M36 365H964" fill="none" stroke="#334961" stroke-width="2" stroke-dasharray="none"/>
+<text x="500" y="119" text-anchor="middle" fill="#e7f2ff" font-size="24">Убежище</text>
+<text x="500" y="147" text-anchor="middle" fill="#a2b7ce" font-size="18">40 спасены</text>
+<path d="M500 225 Q320 95 140 225 M140 225 Q320 355 500 225" fill="none" stroke="#55e4d8" stroke-width="3" stroke-dasharray="none"/>
+<path d="M330 153l-12 7l12 7" fill="none" stroke="#55e4d8" stroke-width="3" stroke-dasharray="none"/>
+<text x="320" y="144" text-anchor="middle" fill="#55e4d8" font-size="22">2</text>
+<path d="M310 283l12 7l-12 7" fill="none" stroke="#55e4d8" stroke-width="3" stroke-dasharray="none"/>
+<text x="320" y="321" text-anchor="middle" fill="#55e4d8" font-size="22">2</text>
+<circle cx="140" cy="225" r="44" fill="url(#moon)"/>
+<text x="140" y="149" text-anchor="middle" fill="#55e4d8" font-size="22">Ближняя</text>
+<text x="140" y="232" text-anchor="middle" fill="#e7f2ff" font-size="22">40</text>
+<path d="M500 225 Q680 95 860 225 M860 225 Q680 355 500 225" fill="none" stroke="#ffcb71" stroke-width="3" stroke-dasharray="none"/>
+<path d="M670 153l12 7l-12 7" fill="none" stroke="#ffcb71" stroke-width="3" stroke-dasharray="none"/>
+<text x="680" y="144" text-anchor="middle" fill="#ffcb71" font-size="22">4</text>
+<path d="M690 283l-12 7l12 7" fill="none" stroke="#ffcb71" stroke-width="3" stroke-dasharray="none"/>
+<text x="680" y="321" text-anchor="middle" fill="#ffcb71" font-size="22">6</text>
+<circle cx="860" cy="225" r="44" fill="url(#moon)"/>
+<text x="860" y="149" text-anchor="middle" fill="#ffcb71" font-size="22">Дальняя</text>
+<text x="860" y="232" text-anchor="middle" fill="#e7f2ff" font-size="22">40</text>
+<circle cx="500" cy="225" r="46" fill="#1b3851"/>
+<path d="M500 198L527 225L500 252L473 225Z" fill="none" stroke="#e7f2ff" stroke-width="3" stroke-dasharray="none"/>
+<text x="38" y="409" text-anchor="start" fill="#a2b7ce" font-size="17">ТОПЛИВО</text>
+<text x="207" y="409" text-anchor="start" fill="#55e4d8" font-size="20">Буксир   10</text>
+<text x="565" y="409" text-anchor="start" fill="#ffcb71" font-size="20">Охранение   4</text>
+<rect x="207" y="429" width="24" height="12" rx="6" fill="#55e4d8"/>
+<rect x="236" y="429" width="24" height="12" rx="6" fill="#55e4d8"/>
+<rect x="265" y="429" width="24" height="12" rx="6" fill="#55e4d8"/>
+<rect x="294" y="429" width="24" height="12" rx="6" fill="#55e4d8"/>
+<rect x="323" y="429" width="24" height="12" rx="6" fill="#55e4d8"/>
+<rect x="352" y="429" width="24" height="12" rx="6" fill="#55e4d8"/>
+<rect x="381" y="429" width="24" height="12" rx="6" fill="#55e4d8"/>
+<rect x="410" y="429" width="24" height="12" rx="6" fill="#55e4d8"/>
+<rect x="439" y="429" width="24" height="12" rx="6" fill="#55e4d8"/>
+<rect x="468" y="429" width="24" height="12" rx="6" fill="#55e4d8"/>
+<rect x="565" y="429" width="24" height="12" rx="6" fill="#ffcb71"/>
+<rect x="594" y="429" width="24" height="12" rx="6" fill="#ffcb71"/>
+<rect x="623" y="429" width="24" height="12" rx="6" fill="#ffcb71"/>
+<rect x="652" y="429" width="24" height="12" rx="6" fill="#ffcb71"/>
+</g>
+</svg>

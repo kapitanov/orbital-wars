@@ -1,0 +1,27 @@
+<svg viewBox="0 0 360 134" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="panel" width="8" height="6" patternUnits="userSpaceOnUse">
+<rect width="8" height="6" fill="#223339" stroke="#859a9a" stroke-width=".55"/>
+</pattern>
+<g id="wing">
+<path d="M0 0H139M14 -4H58V4H14Z"/>
+<g fill="url(#panel)">
+<rect x="40" y="-35" width="92" height="31"/><rect x="40" y="4" width="92" height="31"/>
+</g>
+<path d="M70 -35V35M102 -35V35M40 0V-35M132 0V35"/>
+</g>
+<linearGradient id="steel" x2="1" y2="0">
+<stop stop-color="#45585f"/><stop offset=".34" stop-color="#b3c4c6"/><stop offset="1" stop-color="#18242b"/>
+</linearGradient>
+</defs>
+<g transform="translate(178 68) rotate(-13) skewX(12)" stroke="#c1ccca" fill="#1e3037" stroke-width="1">
+<use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+<rect x="-36" y="-8" width="72" height="16"/><path d="M-30 -8V8M-26 -8V8M30 -8V8M26 -8V8"/>
+<path fill="url(#steel)" d="M-9 -44H9V-26L16 -20V25L10 31V43H-10V31L-16 25V-20L-9 -26Z"/>
+<path fill="none" stroke="#33444b" d="M-8 -40H8M-8 -35H8M-15 -16H15M-15 -12H15M-15 17H15M-15 20H15M-10 34H10"/>
+<rect x="-12" y="-5" width="24" height="15"/><circle r="6" cy="2" fill="#0c161b"/>
+<path d="M-5 -44V-52M4 -44V-58M13 25L27 37M-12 26L-25 43M-7 44V52H7V44"/>
+<g transform="translate(25 -26) rotate(25)">
+<path d="M0 16V0M-14 -7Q0 14 14 -7Z"/><ellipse cy="-7" rx="14" ry="4"/>
+<path fill="none" d="M-10 -6L0 -16L10 -6M0 -16V-21"/>
+</g></g></svg>
